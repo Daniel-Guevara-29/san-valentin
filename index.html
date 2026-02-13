@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mónica 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff4e7a,#ff758f,#ff8fab);
+        overflow:hidden;
+        font-family:'Poppins', sans-serif;
+        color:white;
+        text-align:center;
+    }
+
+    .container{
+        background: rgba(255,255,255,0.15);
+        padding:50px;
+        border-radius:25px;
+        backdrop-filter: blur(15px);
+        box-shadow:0 15px 40px rgba(0,0,0,0.3);
+        position:relative;
+    }
+
+    h1{
+        font-family:'Pacifico', cursive;
+        font-size:34px;
+        margin-bottom:10px;
+    }
+
+    p{
+        font-size:20px;
+        margin-bottom:30px;
+    }
+
+    button{
+        padding:14px 30px;
+        font-size:18px;
+        border:none;
+        border-radius:50px;
+        cursor:pointer;
+        margin:10px;
+        transition:0.2s;
+        font-weight:600;
+    }
+
+    #si{
+        background:white;
+        color:#ff4e7a;
+    }
+
+    #si:hover{
+        transform:scale(1.15);
+        background:#ffe0ec;
+    }
+
+    #no{
+        background:#222;
+        color:white;
+        position:fixed;
+    }
+
+    .heart{
+        position:absolute;
+        animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar{
+        0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+        50%{opacity:1;}
+        100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hola Mónica 💌</h1>
+    <p>¿Daniel Guevara quería preguntarle si acepta ser su San Valentín? 💖</p>
+    <button id="si" onclick="respuestaSi()">Sí, acepto 💕</button>
+    <button id="no" onmouseover="moverBoton()">No 😅</button>
+</div>
+
+<script>
+
+const frases = [
+    "¿Segura? 😏",
+    "Piénsalo mejor 😌",
+    "Ese no no vale 😂",
+    "Inténtalo otra vez 🙃",
+    "Yo sé que quieres decir que sí 😌",
+    "No seas tímida 😅",
+    "Ese botón está defectuoso 🤭"
+];
+
+let index = 0;
+
+function moverBoton(){
+    const boton = document.getElementById("no");
+
+    boton.innerText = frases[index];
+    index = (index + 1) % frases.length;
+
+    const botonWidth = boton.offsetWidth;
+    const botonHeight = boton.offsetHeight;
+
+    const maxX = window.innerWidth - botonWidth - 10;
+    const maxY = window.innerHeight - botonHeight - 10;
+
+    const randomX = Math.max(10, Math.random() * maxX);
+    const randomY = Math.max(10, Math.random() * maxY);
+
+    boton.style.left = randomX + "px";
+    boton.style.top = randomY + "px";
+}
+
+function respuestaSi(){
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff4e7a,#ff8fab);color:white;text-align:center;flex-direction:column;padding:30px;">
+            <h1 style="font-family:'Pacifico',cursive;font-size:42px;margin-bottom:20px;">
+                ❤️ Siempre ❤️
+            </h1>
+            <p style="font-family:'Poppins',sans-serif;font-size:22px;max-width:650px;line-height:1.6;">
+                "No importa donde estemos ni que idioma hablemos,<br>
+                siempre encontraré la forma de decirle:<br>
+                la quiero muchísimo."
+            </p>
+        </div>
+    `;
+}
+
+// Corazones flotando
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },6000);
+},500);
+
+</script>
+
+</body>
+</html>
+
